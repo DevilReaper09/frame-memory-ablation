@@ -8,11 +8,27 @@ A robot sees an object disappear under a cup, watches the cups swap, and has to 
 
 **With the original reader, Anchored Motion improved first-choice accuracy by 21.59 percentage points at 8 frames. At 16 frames, it did not show an advantage.** A second reader reversed the 8-frame ranking. The result shows why frame selection and the reader should be evaluated together.
 
-[Main results](#main-results) · [Reproduce](#reproduce-what-you-can-verify) · [Documentation](#documentation)
+[Task walkthrough](#what-the-robomme-tasks-test) · [Main results](#main-results) · [Reproduce](#reproduce-what-you-can-verify) · [Documentation](#documentation)
 
-![First-choice accuracy at 8 and 16 frames: Anchored Motion leads at 8 with the original reader, and all four selectors are close at 16.](figures/s20-original-nbt.svg)
+## What the RoboMME tasks test
+
+Both tasks come from the [RoboMME Permanence suite](https://robomme.github.io/index.html). The cups look alike once they cover the cubes. The question is whether saved frames let a reader connect the cube it saw earlier to the cup’s final position.
+
+**VideoUnmaskSwap:** Watch a scripted observation phase in which the cubes are covered and the cups exchange positions. For example, a target initially visible at left ends up under the middle cup after a left–middle swap.
+
+![VideoUnmaskSwap example: see the target at left, watch the left and middle cups trade places, then identify cup 2.](figures/video-unmask-swap.png)
+
+**ButtonUnmaskSwap:** The robot first presses both buttons. In our recordings, the benchmark’s expert drove this phase while the simulator handled covering and movement. This puts robot-arm activity in the history alongside the cup events. We record through the end of the button sequence, not through container pickup.
+
+![ButtonUnmaskSwap example: the arm presses the two buttons, the episode includes hiding and scripted cup motion, and the offline reader chooses a cup.](figures/button-unmask-swap.png)
+
+**[Watch the two-swap animation (7-second GIF)](figures/two-swap-schematic.gif).** The illustrated target starts at left, moves to center, then to right. The animation and stills are original schematics, not simulator footage or model inputs. For actual example rollouts, see the [benchmark authors’ demos](https://robomme.github.io/index.html).
+
+**What was ablated:** We used study-generated simulator episodes rather than RoboMME’s official evaluation split. The benchmark asks the robot to uncover target cups; we score only its offline first-choice prediction. Each selector gets the recorded camera history and keeps 8 or 16 frames; the same reader gets those frames plus the same separate query image. In the [timing control](docs/TIMING.md), we changed the placement of duplicate-frame holds around the same two swaps, not cup trajectories or simulator physics.
 
 ## Main results
+
+![First-choice accuracy at 8 and 16 frames: Anchored Motion leads at 8 with the original reader, and all four selectors are close at 16.](figures/s20-original-nbt.svg)
 
 We held the reader, query image, and evaluation episodes fixed, changing only which **8 or 16 pre-query frames** were retained. The 921 matched episodes comprise 362 VideoUnmaskSwap and 559 ButtonUnmaskSwap episodes generated in the RoboMME simulator. These are not scores on the official held-out benchmark.
 

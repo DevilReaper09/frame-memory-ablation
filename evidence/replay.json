@@ -1,0 +1,553 @@
+{
+  "aligned_change_in_selector_gap_pp": {
+    "edited": {
+      "8": 8.7,
+      "16": -3.34
+    },
+    "source": {
+      "8": 2.34,
+      "16": -4.01
+    }
+  },
+  "author_selector_indices": {
+    "author_source": {
+      "AKS": {
+        "repo_commit": "b0b8a58fedf1d05d78151e2969cecde60e83721d",
+        "source_sha256": "594557130aa702fb1c3eafae9df120514d36e9684443b415e0483dce14b4f149"
+      },
+      "FrameSamp": {
+        "repo_commit": "ac846a9a4aec841e483b1dc5d620dfe426bde853",
+        "source_sha256": [
+          "dda1583743528403aa97a4bde8c0305deacfb5a618c9c61937703e59ae76d27a",
+          "3ca6953b972184a71a6d01ec6f73c305a53a3b38c3592141411b2e5133f84512"
+        ]
+      },
+      "TSN": {
+        "repo_commit": "2f0468e049760530b4995bf72c8a512623929c39",
+        "source_sha256": "5d451a5340c8dd2c36557b0cfcddaa488f869c452dadc9cf93cec459842c5d63"
+      },
+      "custom": "ours",
+      "mode": "authors-exact"
+    },
+    "counts": {
+      "main": 7368,
+      "timing": 28704
+    }
+  },
+  "fresh_seed_smoke": {
+    "button": {
+      "rendered": 1,
+      "scored_arms": 4
+    },
+    "video": {
+      "rendered": 1,
+      "scored_arms": 4
+    }
+  },
+  "frozen_replay": {
+    "compared": 16936,
+    "counts": {
+      "e00:edited": 2392,
+      "e00:source": 2392,
+      "e20:edited": 2392,
+      "e20:source": 2392,
+      "orig:source": 7368
+    },
+    "first_mismatches": [],
+    "mismatch": 0
+  },
+  "input_gate_checksum": "9ad53d7b8bf02c11c123420f8b751531faa8551f3279517a8aa0ca003f825516",
+  "main_motion_minus_framesamp_pp": {
+    "8": 21.59,
+    "16": -1.18
+  },
+  "numpy": "1.26.4",
+  "platform": "macOS arm64",
+  "private_decisions_sha256": "20a43e4d90dadf461aa3b826409b7f9c4bfe8e60f6967316aa589dcd78d3e7f2",
+  "python": "3.12.15",
+  "scipy": "1.15.3",
+  "sdk_commit": "5eb7a69f53fd23eec78c3736755e5578be8617e8",
+  "table_counts": [
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e00",
+      "correct": 147,
+      "method": "AKS_CLIP",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e00",
+      "correct": 255,
+      "method": "AKS_CLIP",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e00",
+      "correct": 194,
+      "method": "Custom_anchored_motion",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e00",
+      "correct": 250,
+      "method": "Custom_anchored_motion",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e00",
+      "correct": 132,
+      "method": "FrameSamp",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e00",
+      "correct": 250,
+      "method": "FrameSamp",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e00",
+      "correct": 158,
+      "method": "TSN",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e00",
+      "correct": 256,
+      "method": "TSN",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e00",
+      "correct": 164,
+      "method": "AKS_CLIP",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e00",
+      "correct": 256,
+      "method": "AKS_CLIP",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e00",
+      "correct": 224,
+      "method": "Custom_anchored_motion",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e00",
+      "correct": 251,
+      "method": "Custom_anchored_motion",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e00",
+      "correct": 141,
+      "method": "FrameSamp",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e00",
+      "correct": 250,
+      "method": "FrameSamp",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e00",
+      "correct": 153,
+      "method": "TSN",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e00",
+      "correct": 255,
+      "method": "TSN",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e20",
+      "correct": 133,
+      "method": "AKS_CLIP",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e20",
+      "correct": 252,
+      "method": "AKS_CLIP",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e20",
+      "correct": 224,
+      "method": "Custom_anchored_motion",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e20",
+      "correct": 252,
+      "method": "Custom_anchored_motion",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e20",
+      "correct": 136,
+      "method": "FrameSamp",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e20",
+      "correct": 262,
+      "method": "FrameSamp",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e20",
+      "correct": 149,
+      "method": "TSN",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "edited",
+      "condition": "e20",
+      "correct": 265,
+      "method": "TSN",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e20",
+      "correct": 142,
+      "method": "AKS_CLIP",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e20",
+      "correct": 251,
+      "method": "AKS_CLIP",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e20",
+      "correct": 224,
+      "method": "Custom_anchored_motion",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e20",
+      "correct": 251,
+      "method": "Custom_anchored_motion",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e20",
+      "correct": 134,
+      "method": "FrameSamp",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e20",
+      "correct": 262,
+      "method": "FrameSamp",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e20",
+      "correct": 149,
+      "method": "TSN",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "e20",
+      "correct": 265,
+      "method": "TSN",
+      "n": 299,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 291,
+      "method": "AKS_CLIP",
+      "n": 559,
+      "task": "ButtonUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 164,
+      "method": "AKS_CLIP",
+      "n": 362,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 429,
+      "method": "AKS_CLIP",
+      "n": 559,
+      "task": "ButtonUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 295,
+      "method": "AKS_CLIP",
+      "n": 362,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 376,
+      "method": "Custom_anchored_motion",
+      "n": 559,
+      "task": "ButtonUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 286,
+      "method": "Custom_anchored_motion",
+      "n": 362,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 452,
+      "method": "Custom_anchored_motion",
+      "n": 559,
+      "task": "ButtonUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 295,
+      "method": "Custom_anchored_motion",
+      "n": 362,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 323,
+      "method": "FrameSamp",
+      "n": 559,
+      "task": "ButtonUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 164,
+      "method": "FrameSamp",
+      "n": 362,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 476,
+      "method": "FrameSamp",
+      "n": 559,
+      "task": "ButtonUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 288,
+      "method": "FrameSamp",
+      "n": 362,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 323,
+      "method": "TSN",
+      "n": 559,
+      "task": "ButtonUnmaskSwap"
+    },
+    {
+      "K": 8,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 196,
+      "method": "TSN",
+      "n": 362,
+      "task": "VideoUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 472,
+      "method": "TSN",
+      "n": 559,
+      "task": "ButtonUnmaskSwap"
+    },
+    {
+      "K": 16,
+      "abstain": 0,
+      "clock": "source",
+      "condition": "orig",
+      "correct": 297,
+      "method": "TSN",
+      "n": 362,
+      "task": "VideoUnmaskSwap"
+    }
+  ],
+  "torch": "2.7.1"
+}

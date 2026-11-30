@@ -1,0 +1,27 @@
+{
+  "additional_aggregate_receipts_sha256": {
+    "ocsort_summary": "0565ee45e0479c7b54f65e35d59e2b2d951fc1e804be323edc21c363ab3eec81",
+    "original_main_contrasts": "b53c92df89e2bd60e70d84f7a8721987bdb1c7ca5df029a7d8d26b4a73a6e2eb",
+    "original_timing_contrasts": "104a0b7a1a5271fef6c74dcf5abb145b76f3cbcbfefd9a2a1f3e32f834e812b3",
+    "smolvlm2_summary": "0307fdbff188abe726343810b5c77d87d3b9c2242928510752cc62f71834e46b"
+  },
+  "locked_members_sha256": {
+    "main_rows.jsonl.gz": "8353fdef9723b4a576274375b36ef35ef5e4f1d9627479b20dd28774ab60abb7",
+    "table_inputs.csv": "2a3e32afd9a0d1f84d0586fff2cfeb8df7afc19e6491fe09028dbb010943d14a",
+    "timing_rows.jsonl.gz": "6addb2090c2e7f1405ec7544c847d5c7d0fd3c48c6d9c84ca0a12e47e25bcd35"
+  },
+  "locked_original_result_zip_sha256": "4e7d405f978bad76a1599f469a02b809b2b336e3aeb2bf46669bfa4d872d560a",
+  "private_crosscheck": {
+    "source_paired_estimands_checked": 10,
+    "supplied_csv_records_checked": 32,
+    "supplied_reader_cells_checked": 64,
+    "uncertainty": "recomputed exact archived paired bootstrap endpoints from source rows; not a new inference run"
+  },
+  "private_input_rows": {
+    "main_original_nbt": 9232,
+    "ocsort": 35704,
+    "smolvlm2_pilot": 540,
+    "timing_original_nbt": 28704
+  },
+  "scope": "aggregate release only; these private source files are not included"
+}

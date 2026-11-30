@@ -25,6 +25,7 @@ CLOCK = {"edited": "correct", "original": "original_clock_correct"}
 SCOPE = {
     "README.md", "docs/METHODS.md", "docs/REPRODUCE.md", "docs/TIMING.md", "scripts/verify.py",
     "scripts/anchored_motion.py", "figures/s20-original-nbt.svg",
+    "figures/button-unmask-swap.png", "figures/two-swap-schematic.gif", "figures/video-unmask-swap.png",
     "data/cohort_flow.csv", "data/main_counts.csv", "data/timing_counts.csv",
     "data/effects.csv", "data/main_pair_profiles.csv", "data/timing_effect_histogram.csv",
     "data/reader_checks.csv", "data/source_receipt.json",

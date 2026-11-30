@@ -30,4 +30,4 @@ All entries are percentage points. “Change” is the treated selector gap minu
 
 For the original-clock sensitivity we keep each arm's selected source images, order and multiplicity fixed, then restore the source timestamps and original query horizon. No re-selection occurs. This is a sensitivity to time inputs, not proof that the clock mediates the selector effect. Uncertainty includes no change for several contrasts; the directions depend on budget and reader. For example, at 16 slots FrameSamp and TSN selected 15 distinct original source frames in both E00 and E20 while Anchored Motion selected 16. An exact slot budget after editing is not an exact distinct-source budget.
 
-[All timing count cells and original-clock rates](data/timing_counts.csv) · [Paired effects](data/effects.csv) · [Verification](REPRODUCE.md)
+[All timing count cells and original-clock rates](../data/timing_counts.csv) · [Paired effects](../data/effects.csv) · [Verification](REPRODUCE.md)

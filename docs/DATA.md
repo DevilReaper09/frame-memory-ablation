@@ -5,7 +5,7 @@
 | `repo/data/` | Anonymous aggregate tables, paired profiles and effect histograms. Used by the standard-library verifier. | Candidate to commit. |
 | `local-inputs/test/test_s20/` | Frozen VideoUnmaskSwap and ButtonUnmaskSwap thumbnail clips (1,184 NPZ files plus generator failure ledger). | Keep local until asset redistribution is verified. |
 | `local-inputs/inputs/` | Episode roster, selection index gates, timing definitions and cached CLIP relevance. Immutable manifest: `CHECKSUMS.json`. | Keep local until cleared. |
-| `local-inputs/weights/` | Eight original NBT checkpoint fits. Pinned by `repo/CHECKPOINTS.sha256`. | Keep local until rights and provenance are approved. |
+| `local-inputs/weights/` | Eight original NBT checkpoint fits. Pinned by `repo/data/CHECKPOINTS.sha256`. | Keep local until rights and provenance are approved. |
 | `local-inputs/reference/` | Original per-case predictions, used only for comparison after replay. Not necessary for inference. | Keep local. |
 | `local-inputs/upstream/` | Exact supplied FrameSamp, TSN and AKS sources, each verified by SHA-256. | Do not copy to the repo. Prefer pinned upstream links. |
 | `local-inputs/generation/` | Fresh-scene generator kit and legacy runtime notes, with MPlib notice. | Review any third-party code and asset obligations separately. |

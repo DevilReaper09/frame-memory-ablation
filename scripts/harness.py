@@ -11,7 +11,7 @@ import platform
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SDK = "5eb7a69f53fd23eec78c3736755e5578be8617e8"
 TASKS = ("VideoUnmaskSwap", "ButtonUnmaskSwap")
 TOPICS = ("/s20/history", "/s20/query")
@@ -120,7 +120,7 @@ def weights(path):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     pins = {}
-    for line in (ROOT / "CHECKPOINTS.sha256").read_text().splitlines():
+    for line in (ROOT / "data/CHECKPOINTS.sha256").read_text().splitlines():
         h, n = line.split()
         pins[n] = h
     out = []

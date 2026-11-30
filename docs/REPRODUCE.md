@@ -3,8 +3,8 @@
 Use Python 3.9+ from the checkout root; the aggregate verifier is offline and uses only the standard library.
 
 ```sh
-python3 -B verify.py --tables
-python3 -B verify.py --rebootstrap 5000 --seed 42
+python3 -B scripts/verify.py --tables
+python3 -B scripts/verify.py --rebootstrap 5000 --seed 42
 ```
 
 The first command checks file digests, roster totals, exact table coverage, point estimates computed from integer successes, paired signs, and the Markdown tables. “First-choice accuracy” is `correct / total`; abstentions are included in the denominator. The second command independently reboots grouped aggregate outcomes. It should yield similar percentile limits, not bit-identical limits to a run over the original ordered records.
@@ -26,7 +26,7 @@ The packaged aggregates were verified against all 32 records (64 reader/count ce
 
 ## Optional selector-only check
 
-If NumPy 1.26.4 is already installed, run `python3 -B anchored_motion.py` for the synthetic checks. The file contains only the project-authored selector. It needs an array of 64×64 RGB history frames if you try it on your own data. It does not assign cup labels or run a reader.
+If NumPy 1.26.4 is already installed, run `python3 -B scripts/anchored_motion.py` for the synthetic checks. The file contains only the project-authored selector. It needs an array of 64×64 RGB history frames if you try it on your own data. It does not assign cup labels or run a reader.
 
 ## Not in this artifact
 

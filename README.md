@@ -8,7 +8,7 @@ A robot sees an object disappear under a cup, watches the cups swap, and has to 
 
 **With the original reader, Anchored Motion improved first-choice accuracy by 21.59 percentage points at 8 frames. At 16 frames, it did not show an advantage.** A second reader reversed the 8-frame ranking. The result shows why frame selection and the reader should be evaluated together.
 
-[Methods](METHODS.md) · [Timing experiment](TIMING.md) · [mem-ros harness](HARNESS.md) · [Data and access](DATA.md)
+[Main results](#main-results) · [Reproduce](#reproduce-what-you-can-verify) · [Documentation](#documentation)
 
 ![First-choice accuracy at 8 and 16 frames: Anchored Motion leads at 8 with the original reader, and all four selectors are close at 16.](figures/s20-original-nbt.svg)
 
@@ -29,19 +29,33 @@ We held the reader, query image, and evaluation episodes fixed, changing only wh
 
 ### What the controls showed
 
-- **Timing matters.** Moving a pause in 299 two-swap Video clips widened the 8-frame gap by **8.70 pp**. Giving the reader the original timestamps for those same selected images reduced the estimated widening to **+2.34 pp** (−2.34 to +7.02). The timing effect cannot be attributed to image selection alone. [Timing design and results](TIMING.md)
-- **The result depends on the reader.** Adapted OC-SORT reversed the 8-frame ranking on both tasks. In a separate 60-clip SmolVLM2 pilot, no sparse-history arm outscored query-only. [Reader checks and limits](METHODS.md#uncertainty-and-negative-transfer)
-- **The recorded decisions replay.** A new [mem-ros SDK run](REPLAY_RESULTS.md) recomputed **16,936 decisions** from retained pixels with no mismatches across the main and aligned timing comparisons. This is an offline replay, not a robot rollout.
+- **Timing matters.** Moving a pause in 299 two-swap Video clips widened the 8-frame gap by **8.70 pp**. Giving the reader the original timestamps for those same selected images reduced the estimated widening to **+2.34 pp** (−2.34 to +7.02). The timing effect cannot be attributed to image selection alone. [Timing design and results](docs/TIMING.md)
+- **The result depends on the reader.** Adapted OC-SORT reversed the 8-frame ranking on both tasks. In a separate 60-clip SmolVLM2 pilot, no sparse-history arm outscored query-only. [Reader checks and limits](docs/METHODS.md#uncertainty-and-negative-transfer)
+- **The recorded decisions replay.** A new [mem-ros SDK run](docs/REPLAY_RESULTS.md) recomputed **16,936 decisions** from retained pixels with no mismatches across the main and aligned timing comparisons. This is an offline replay, not a robot rollout.
 
 ## Reproduce what you can verify
 
 From the repository root, Python 3.9+ is enough to verify and resample the included aggregate data. No GPU, simulator, or model downloads are needed for this check.
 
 ```sh
-python3 -B verify.py --tables
-python3 -B verify.py --rebootstrap 5000 --seed 42
+python3 -B scripts/verify.py --tables
+python3 -B scripts/verify.py --rebootstrap 5000 --seed 42
 ```
 
-The [harness guide](HARNESS.md) also includes a synthetic SDK smoke test, how to select a repeatable evaluation subset with your own seed, and how to render genuinely new scenes. Replaying the S20 predictions requires the separately held clips, frozen reader checkpoints, and selection inputs. Those are not bundled here. See [what is included](DATA.md) before planning a full rerun.
+The [harness guide](docs/HARNESS.md) also includes a synthetic SDK smoke test, how to select a repeatable evaluation subset with your own seed, and how to render genuinely new scenes. Replaying the S20 predictions requires the separately held clips, frozen reader checkpoints, and selection inputs. Those are not bundled here. See [what is included](docs/DATA.md) before planning a full rerun.
 
 This study measures offline hidden-cup choice. It does not claim live robot success, real-time guarantees, or a universally better frame selector.
+
+
+## Documentation
+
+| Document | What you'll find |
+|:--|:--|
+| [Methods](docs/METHODS.md) | How the episodes, four selectors, frozen reader, and accuracy metric were defined. |
+| [Timing experiment](docs/TIMING.md) | How swap timing was changed and what happened when the reader got the original timestamps. |
+| [mem-ros harness](docs/HARNESS.md) | How to run the SDK, choose evaluation seeds, replay archived clips, and render new scenes. |
+| [Replay results](docs/REPLAY_RESULTS.md) | What was rerun and how the 16,936 decisions matched the archive. |
+| [Verification guide](docs/REPRODUCE.md) | How to verify the tables and bootstrap intervals using only the included files. |
+| [Data and access](docs/DATA.md) | Which inputs are public, which are held separately, and what a full replay requires. |
+
+Python entry points and shared modules are in [`scripts/`](scripts/). Aggregate tables and checksums are in [`data/`](data/), replay receipts in [`evidence/`](evidence/), and plots in [`figures/`](figures/).

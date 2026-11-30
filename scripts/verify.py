@@ -11,7 +11,7 @@ from collections import defaultdict
 from itertools import product
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 V, B = "VideoUnmaskSwap", "ButtonUnmaskSwap"
 F, T, A, S = "FrameSamp", "TSN", "Custom_anchored_motion", "AKS_CLIP"
 METHODS = (F, T, A, S)
@@ -23,8 +23,8 @@ VIEWS = ("orig", "e00", "e20", *DE)
 TESTS = {"aligned": ("e20",), "detuned_mean": DE}
 CLOCK = {"edited": "correct", "original": "original_clock_correct"}
 SCOPE = {
-    "README.md", "METHODS.md", "REPRODUCE.md", "TIMING.md", "verify.py",
-    "anchored_motion.py", "figures/s20-original-nbt.svg",
+    "README.md", "docs/METHODS.md", "docs/REPRODUCE.md", "docs/TIMING.md", "scripts/verify.py",
+    "scripts/anchored_motion.py", "figures/s20-original-nbt.svg",
     "data/cohort_flow.csv", "data/main_counts.csv", "data/timing_counts.csv",
     "data/effects.csv", "data/main_pair_profiles.csv", "data/timing_effect_histogram.csv",
     "data/reader_checks.csv", "data/source_receipt.json",
@@ -38,7 +38,7 @@ def require(ok, message):
 
 def files_ok():
     seal = dict((line.split()[1], line.split()[0]) for
-                line in (ROOT / "SHA256SUMS").read_text(encoding="ascii").splitlines())
+                line in (ROOT / "data/SHA256SUMS").read_text(encoding="ascii").splitlines())
     require(set(seal) == SCOPE, "unexpected SHA256SUMS membership")
     for file in SCOPE:
         require(hashlib.sha256((ROOT / file).read_bytes()).hexdigest() == seal[file],
@@ -266,7 +266,7 @@ def markdown_ok(main, timing, effects):
         expected = [rates[0],rates[1],accuracy(main,8,m),rates[2],rates[3],accuracy(main,16,m)]
         line = "| " + " | ".join([LABEL[m], *(f"{v:.2f}" for v in expected)]) + " |"
         require(line in text, f"README table mismatch: {m}")
-    text = (ROOT / "TIMING.md").read_text()
+    text = (ROOT / "docs/TIMING.md").read_text()
     for k, m in product(K, METHODS):
         levels = [timing[c, k, m]["correct"]/299*100 for c in ("e00","e20")]
         line = f"| {k} | {LABEL[m]} | {levels[0]:.2f} | {levels[1]:.2f} |"

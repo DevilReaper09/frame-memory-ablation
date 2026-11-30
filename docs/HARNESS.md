@@ -27,11 +27,11 @@ Edited timing repeats some source images while leaving the query fixed. The repl
 ## A. Fresh checkout: check the archived tables or exercise the SDK
 
 ```sh
-python3 -B verify.py --tables --rebootstrap 5000 --seed 42
+python3 -B scripts/verify.py --tables --rebootstrap 5000 --seed 42
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install 'mem-ros @ git+https://github.com/DevilReaper09/mem-ros.git@5eb7a69f53fd23eec78c3736755e5578be8617e8'
-python -B smoke_sdk.py --seed 42
+python -B scripts/smoke_sdk.py --seed 42
 ```
 
 Change `--seed` in the first command to get a new bootstrap draw from the included anonymous data. It does not generate new observations. The second command's seeded SDK fixture generates tiny test sequences with no study data; it checks cutoff isolation and evidence citations, not robot performance. To exercise the SDK's MCAP encoding, install `mcap==1.3.0` and pass `--format mcap` to the fixture.
@@ -42,9 +42,9 @@ Requires the separate review inputs described in [DATA.md](DATA.md). Score on CP
 
 ```sh
 python -m pip install -r requirements.txt
-python -B harness.py plan --inputs ../local-inputs --seed 42 --per-task 12 --out /tmp/s20-plan-42.json
-python -B harness.py replay --inputs ../local-inputs --plan /tmp/s20-plan-42.json --out /tmp/s20-run-42
-python -B compare_replay.py --run /tmp/s20-run-42 --reference ../local-inputs/reference --partial
+python -B scripts/harness.py plan --inputs ../local-inputs --seed 42 --per-task 12 --out /tmp/s20-plan-42.json
+python -B scripts/harness.py replay --inputs ../local-inputs --plan /tmp/s20-plan-42.json --out /tmp/s20-run-42
+python -B scripts/compare_replay.py --run /tmp/s20-run-42 --reference ../local-inputs/reference --partial
 ```
 
 Any integer evaluation seed is accepted. The sampler intersects eligible matched scene IDs across the two tasks and sorts by SHA-256 of the seed and scene ID. The same seed and roster select the same scenes, irrespective of Python RNG version. A different seed usually selects a different subset. If a subset has no eligible Video timing scenes, only the unedited arms run. Both tasks and all arms use the same scene IDs. Save the manifest; the run emits the realized IDs, source-index mappings, method, counts, and predictions. This is a **new draw of existing data**, not a new independent test dataset. It does not replace the main full-cohort report.
@@ -59,18 +59,18 @@ By default, the replay uses local selector equivalents gated against archived in
 --aks-source ../local-inputs/upstream/aks_frame_select.py
 ```
 
-This runs the hash-pinned FrameSamp and TSN index routines and AKS selection core, not their original full policies. AKS consumes frozen CLIP relevance. It does not recompute CLIP embeddings. `verify_selectors.py` takes the same three source flags and compares exact-author index sets against the frozen archive without running NBT.
+This runs the hash-pinned FrameSamp and TSN index routines and AKS selection core, not their original full policies. AKS consumes frozen CLIP relevance. It does not recompute CLIP embeddings. `scripts/verify_selectors.py` takes the same three source flags and compares exact-author index sets against the frozen archive without running NBT.
 
 ## C. Render new simulator seeds
 
-`render_fresh.py` runs the provided generator kit with explicitly chosen new numeric simulator seeds, separate from the archived S20 range. Use a logged-in graphics-capable terminal on Apple Silicon with the pinned environment in the kit's README. Import preflight alone does not ensure rendering works. The CLI records each attempted seed, output hash or failure, and never silently swaps a failed seed for another. Example:
+`scripts/render_fresh.py` runs the provided generator kit with explicitly chosen new numeric simulator seeds, separate from the archived S20 range. Use a logged-in graphics-capable terminal on Apple Silicon with the pinned environment in the kit's README. Import preflight alone does not ensure rendering works. The CLI records each attempted seed, output hash or failure, and never silently swaps a failed seed for another. Example:
 
 ```sh
-python -B render_fresh.py --task VideoUnmaskSwap --seed 2000001 2000002 \
+python -B scripts/render_fresh.py --task VideoUnmaskSwap --seed 2000001 2000002 \
   --kit ../local-inputs/generation --out /tmp/new-video \
   --sim-python /path/to/sim/bin/python --robomme-checkout /path/to/robomme_benchmark \
   --vulkan-icd /opt/homebrew/etc/vulkan/icd.d/MoltenVK_icd.json --dyld-lib /opt/homebrew/lib
-python -B harness.py score-new --inputs ../local-inputs --clips /tmp/new-video --out /tmp/new-video-scores
+python -B scripts/harness.py score-new --inputs ../local-inputs --clips /tmp/new-video --out /tmp/new-video-scores
 ```
 
 Repeat with `--task ButtonUnmaskSwap` and a different output path to test the other task. `score-new` runs the two core selectors (FrameSamp-equivalent and Anchored Motion) with the same reader and eligibility gate. It excludes AKS because fresh CLIP relevance is not supplied, and it does not mix the new results into the historical aggregate tables. A new seed alone does not guarantee independence from other prior development datasets; audit overlap before making that claim. Fresh rendering across platforms or bitwise recreation of the historical S20 clips is not established.
